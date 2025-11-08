@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zomato + Blinkit Animated Page</title>
+<style>
+  :root {
+    --primary: #ff4d4d;
+    --secondary: #ff1f1f;
+    --blinkit1: #fff67e;
+    --blinkit2: #38ef7d;
+    --shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  }
+  * {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}
+  body {background:#fff; color:#222; overflow-x:hidden; scroll-behavior:smooth;}
+
+  @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+  @keyframes slideUp {from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes floatLogo {0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+  @keyframes glow {0%,100%{box-shadow:0 0 12px rgba(255,77,77,0.6);}50%{box-shadow:0 0 20px rgba(255,77,77,1);}}
+  @keyframes blinkHeart {0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  /* HEADER */
+  header {
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.5)),
+      url("https://b.zmtcdn.com/web_assets/81f3ff974d82520780078ba1cfbd453a1583259680.png");
+    background-size:cover; background-position:center;
+    color:white; text-align:center; padding-bottom:50px; position:relative;
+  }
+  nav {display:flex;justify-content:space-between;align-items:center;padding:15px 5%;}
+  nav .right p {display:inline-block;margin:0 10px;cursor:pointer;transition:0.3s;}
+  nav .right p:hover {color:#ff8080; transform:scale(1.1);}
+  .logo img {width:170px;margin:40px auto;animation:floatLogo 4s ease-in-out infinite;}
+  header h1 {font-size:30px;margin-bottom:15px;animation:slideUp 1.2s ease;}
+  .inp {display:flex;justify-content:center;gap:10px;animation:slideUp 1.4s ease;}
+  .inp input {padding:10px;width:270px;border:none;border-radius:5px;outline:none;}
+  .inp button {
+    background:var(--primary);color:white;border:none;padding:10px 20px;border-radius:5px;
+    cursor:pointer;transition:0.3s; animation:glow 3s infinite ease-in-out;
+  }
+  .inp button:hover {background:#fff;color:var(--primary);}
+
+  /* APP SECTION */
+  .app {
+    text-align:center;padding:80px 20px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;animation:fadeIn 1.3s ease;
+  }
+  .app h1 {font-size:34px;margin-bottom:15px;animation:slideUp 1.2s ease;}
+  .app p {font-size:17px;margin-bottom:25px;}
+  .app img {
+    width:250px;margin:20px auto;border-radius:25px;
+    box-shadow:var(--shadow);transition:transform 0.4s ease;
+  }
+  .app img:hover {transform:scale(1.05);}
+  .app button {
+    background:white;color:var(--primary);border:none;border-radius:8px;
+    padding:10px 25px;font-weight:bold;cursor:pointer;transition:0.3s;
+  }
+  .app button:hover {transform:translateY(-3px);background:#ffeaea;}
+
+  /* 🍔 FOOD GALLERY SECTION */
+  .food-gallery {
+    padding:70px 40px;text-align:center;
+    background:#fff5f5; position:relative;
+  }
+  .food-gallery h1 {
+    color:var(--primary);font-size:34px;margin-bottom:30px;
+    animation:slideUp 1s ease;
+  }
+  .gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+  }
+  .food-card {
+    background:white;border-radius:15px;overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform 0.3s, box-shadow 0.3s;
+    opacity:0; transform:translateY(40px);
+  }
+  .food-card.visible {
+    animation:fadeIn 1s forwards, slideUp 1s forwards;
+  }
+  .food-card:hover {
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  }
+  .food-card img {
+    width:100%;height:180px;object-fit:cover;
+    transition:transform 0.3s ease; cursor:pointer;
+  }
+  .food-card:hover img {transform:scale(1.08);}
+  .food-info {padding:15px;}
+  .food-info h3 {margin-bottom:8px;color:#111;}
+  .food-info p {font-size:14px;color:#555;}
+
+  /* 🛵 SCOOTY ANIMATION */
+  .delivery {
+    position:relative;
+    height:160px;
+    background:linear-gradient(90deg,#ffecec,#fff);
+    overflow:hidden;
+  }
+  .scooty {
+    position:absolute; bottom:20px; left:-150px;
+    animation:ride 8s linear infinite;
+  }
+  .scooty img {width:120px; filter:drop-shadow(3px 6px 8px rgba(0,0,0,0.3));}
+  @keyframes ride {
+    0% {left:-150px; transform:scaleX(1);}
+    50% {left:85%; transform:scaleX(1);}
+    51% {transform:scaleX(-1);}
+    100% {left:-150px; transform:scaleX(-1);}
+  }
+
+  /* BLINKIT SECTION */
+  .blinkit-section {
+    text-align:center;padding:80px 20px;
+    background:linear-gradient(90deg,var(--blinkit1),var(--blinkit2));
+    color:#222;animation:fadeIn 1.6s ease;
+  }
+  .blinkit-section h1 {color:#111;font-size:34px;margin-bottom:10px;animation:slideUp 1s ease;}
+  .blinkit-section p {font-size:16px;max-width:650px;margin:auto;line-height:1.6;animation:fadeIn 1.4s ease;}
+  .blinkit-section img {
+    width:220px;margin:25px auto;border-radius:15px;
+    box-shadow:0 8px 10px rgba(0,0,0,0.2);
+    animation:floatLogo 4s ease-in-out infinite;
+  }
+  .blinkit-section button {
+    background:#111;color:#fff;border:none;border-radius:6px;
+    padding:10px 25px;font-weight:bold;cursor:pointer;transition:0.3s;
+    animation:blinkHeart 2s infinite;
+  }
+  .blinkit-section button:hover {background:#333;transform:scale(1.05);}
+
+  /* FOOTER */
+  footer {
+    display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-start;
+    background:#111;color:white;padding:50px 20px;text-align:left;
+  }
+  footer h2 {color:white;margin-bottom:10px;}
+  footer p {margin:5px 0;cursor:pointer;}
+  footer p:hover {color:var(--primary);transform:translateX(5px);transition:0.3s;}
+
+  /* POPUP MODAL */
+  .popup {
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;
+    z-index:10;
+  }
+  .popup img {
+    width:350px;border-radius:15px;max-width:90%;
+    box-shadow:0 0 30px rgba(255,255,255,0.3);
+    animation:fadeIn 0.6s ease;
+  }
+  .popup.active {display:flex;}
+</style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <p id="getAppBtn">Get the App</p>
+      <div class="right">
+        <p>Investor Relations</p>
+        <p>Add Restaurant</p>
+        <p>Login</p>
+        <p>Sign Up</p>
+      </div>
+    </nav>
+    <div class="logo"><img src="https://b.zmtcdn.com/web_assets/8313a97515fcb0447d2d77c276532a511583262271.png" alt="Zomato Logo"></div>
+    <h1>Discover the taste of happiness — only on Zomato!</h1>
+    <div class="inp">
+      <input id="search" type="text" placeholder="Search restaurants, cuisines..." />
+      <button>Search</button>
+    </div>
+    <div class="delivery">
+      <div class="scooty">
+        <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" alt="delivery scooter">
+      </div>
+    </div>
+  </header>
+  
+  <section class="app">
+    <h1>Get the Zomato App</h1>
+    <p>Enjoy faster ordering, exclusive offers, and real-time delivery tracking.</p>
+    <img src="zomato.png" alt="Zomato App Image">
+    <button>Download Now</button>
+  </section>
+
+  <!-- FOOD GALLERY -->
+  <section class="food-gallery">
+    <h1>Explore Delicious Dishes 🍕</h1>
+    <div class="gallery-grid">
+      <div class="food-card"><img src="pizza.png" alt="Pizza"><div class="food-info"><h3>Cheesy Margherita Pizza</h3><p>Hot and fresh with melting cheese and basil.</p></div></div>
+      <div class="food-card"><img src="burger.png" alt="Burger"><div class="food-info"><h3>Classic Veg Burger</h3><p>Crispy patty layered with lettuce, tomato & mayo.</p></div></div>
+      <div class="food-card"><img src="hyradbadi.png" alt="Biryani"><div class="food-info"><h3>Hyderabadi Chicken Biryani</h3><p>Richly spiced rice served with tender chicken.</p></div></div>
+      <div class="food-card"><img src="dessert.png" alt="Dessert"><div class="food-info"><h3>Chocolate Lava Cake</h3><p>Warm, gooey chocolate cake that melts in your mouth.</p></div></div>
+      <div class="food-card"><img src="pasta.png" alt="Pasta"><div class="food-info"><h3>White Sauce Pasta</h3><p>Italian creamy delight topped with oregano & cheese.</p></div></div>
+      <div class="food-card"><img src="salad.png" alt="Salad"><div class="food-info"><h3>Fresh Green Salad</h3><p>A refreshing mix of veggies with light dressing.</p></div></div>
+      <div class="food-card"><img src="delight.png" alt="Ice Cream"><div class="food-info"><h3>Strawberry Delight</h3><p>Sweet strawberry ice cream with a creamy texture.</p></div></div>
+      <div class="food-card"><img src="choco.png" alt="Chocolate Ice Cream"><div class="food-info"><h3>Choco Scoop</h3><p>Pure chocolate indulgence in every bite.</p></div></div>
+    </div>
+  </section>
+    
+  <section class="blinkit-section">
+    <h1>Get the Blinkit App 🚀</h1>
+    <p>Groceries, fresh fruits, snacks, and more — delivered in minutes. Experience instant convenience with Blinkit.</p>
+    <img src="blinkit.png" alt="Blinkit App Logo">
+    <button>Order Instantly ❤️</button>
+  </section>
+
+  <footer>
+    <div><h2>About</h2><p>Who We Are</p><p>Careers</p><p>Blog</p></div>
+    <div><h2>Help</h2><p>Support</p><p>Partner With Us</p></div>
+    <div><h2>Follow Us</h2><p>Facebook</p><p>Instagram</p><p>Twitter</p></div>
+  </footer>
+
+  <!-- Popup for images -->
+  <div class="popup" id="popup">
+    <img id="popupImg" src="" alt="Popup Image">
+  </div>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const popupImg = document.getElementById('popupImg');
+    const getAppBtn = document.getElementById('getAppBtn');
+    
+    // App popup
+    getAppBtn.onclick = () => {
+      popup.classList.add('active');
+      popupImg.src = "https://b.zmtcdn.com/data/o2_assets/1e48e9c236f1ec7914066899db7bdf531632717868.png";
+    };
+    
+    // Close popup on click
+    popup.onclick = () => popup.classList.remove('active');
+
+    // Food image click popup
+    document.querySelectorAll('.food-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        popupImg.src = img.src;
+        popup.classList.add('active');
+      });
+    });
+
+    // Scroll animation
+    const cards = document.querySelectorAll('.food-card');
+    const revealOnScroll = () => {
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) card.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
